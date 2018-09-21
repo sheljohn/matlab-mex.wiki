@@ -27,7 +27,7 @@ Mex functions are callable from Matlab and MUST define a `mexFunction`
 For example, a typical Mex-file using this library would look like this:
 
 ```cpp
-#include "jh-mex.h"
+#include "jmx.h"
 #include "example-lib.h" // other headers from this project ...
 
 // it's considered bad practice to use entire namespace like this, 
