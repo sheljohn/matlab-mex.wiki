@@ -16,4 +16,4 @@ Simple wrapper, behaves like a struct.
 
 > Pay attention to storage format
 
-Create using Mex API (especially format), and then wrap using `jhm::MAT`, set variables using either function `set_variable` or method `set_value`.
+Create using Mex API (especially format), and then wrap using `jmx::MAT`, set variables using either function `set_variable` or method `set_value`.

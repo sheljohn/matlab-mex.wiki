@@ -16,7 +16,7 @@ Variables require memory, memory is managed internally by Matlab.
 
 As far as I understand, Mex allows you to access Matlab's memory directly.
 
-You should never, ever modify an input variable; create a new one to store any processing instead.
+You should never, EVER modify an input variable; create a new one to store any processing instead.
 
 ---
 
@@ -24,41 +24,43 @@ You should never, ever modify an input variable; create a new one to store any p
 
 Mex functions are callable from Matlab and MUST define a `mexFunction`
 
-```cpp
-Show template
-```
-
-Non-Mex code (e.g. libraries) can also be compiled, but cannot be called directly from the Matlab console.
-
----
-
-## Using this library
-
-A typical Mex-file would be:
+For example, a typical Mex-file using this library would look like this:
 
 ```cpp
 #include "jh-mex.h"
 #include "example-lib.h" // other headers from this project ...
 
+// it's considered bad practice to use entire namespace like this, 
+// but that's ok for short functions...
+using namespace jmx;
+
 // ------------------------------------------------------------------------
 
 void mexFunction( int nargout, mxArray *out[],
-                  int nargin, const mxArray *in[] ) // required by Matlab
+                  int nargin, const mxArray *in[] ) 
 {
-    // deal with inputs
-    JHM_ASSERT( nargin >= 1, "This function requires at least one input!" );
-    jhm::Vector<double> x = jhm::get_vector(in[0]);
+    // collect inputs
+    JMX_ASSERT( nargin >= 1, "This function requires a vector in input" );
+    auto x = get_vector<double>(in[0]);
 
-    // call functions from included scripts
+    // print something to the console
+    cout_redirect(true);
+    println("Hello there :)");
+
+    // call functions from included headers
     // simple_function(x);
 
-    // deal with outputs
+    // create an output matrix
     if (nargout >= 1) {
-        out[0] = jhm::make_matrix( 23, 42 );
-        jhm::Matrix<double> out0 = get_matrix(out[0]);
+        out[0] = make_matrix( 1, 2 );
+        auto out0 = get_matrix_rw<double>(out[0]); // note the suffix '_rw'
+        out0[0] = 1;
+        out0(0,1) = -1;
     }
 }
 ```
+
+Non-Mex code (e.g. libraries) can also be compiled, but cannot be called directly from the Matlab console.
 
 ---
 
